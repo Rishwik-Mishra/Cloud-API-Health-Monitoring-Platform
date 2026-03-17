@@ -7,8 +7,15 @@ models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="User Service")
 
-app.include_router(router)
+app.include_router(router, tags=["User & API Monitoring"])
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy",
+        "service": "user-service"
+    }
+
+@app.get("/")
+def root():
+    return {"message": "API is running 🚀"}
