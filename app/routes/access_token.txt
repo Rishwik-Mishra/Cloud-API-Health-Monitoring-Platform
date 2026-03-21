@@ -1,0 +1,4 @@
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0QGdtYWlsLmNvbSIsImV4cCI6MTc3NDEwMDAzNn0.jfkBPRmGjm0I39QEKlJDOdH3_QSoTnQyQumL1dnu2_Y",
+  "token_type": "bearer"
+}

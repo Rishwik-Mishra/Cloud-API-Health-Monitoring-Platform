@@ -2,7 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app import models, schemas, utils
+from app import models, schemas
+from app.utils import security   
 from app.services.api_checker import check_api_health
 
 router = APIRouter()
@@ -20,7 +21,7 @@ def signup(user: schemas.UserCreate, db: Session = Depends(get_db)):
 
     new_user = models.User(
         email=user.email,
-        password=utils.hash_password(user.password)
+        password=security.hash_password(user.password)   # ✅ FIXED
     )
 
     db.add(new_user)
@@ -29,19 +30,19 @@ def signup(user: schemas.UserCreate, db: Session = Depends(get_db)):
 
     return {"message": "User created successfully"}
 
-
 @router.post("/login")
 def login(user: schemas.UserLogin, db: Session = Depends(get_db)):
     db_user = db.query(models.User).filter(models.User.email == user.email).first()
 
-    if not db_user or not utils.verify_password(user.password, db_user.password):
+    if not db_user or not security.verify_password(user.password, db_user.password):
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
-    token = utils.create_token({"sub": db_user.email})
+    token = security.create_token({"sub": db_user.email})
 
-    return {"access_token": token}
-
-
+    return {
+        "access_token": token,
+        "token_type": "bearer"
+    }
 # =========================
 # API MONITORING ROUTES
 # =========================
